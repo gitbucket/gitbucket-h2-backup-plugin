@@ -2,9 +2,9 @@ val ScalatraVersion = "3.2.1"
 
 organization := "fr.brouillard.gitbucket"
 name := "gitbucket-h2-backup-plugin"
-version := "1.10.0"
+version := "1.11.0"
 scalaVersion := "2.13.18"
-gitbucketVersion := "4.48.0"
+gitbucketVersion := "4.49.0"
 scalacOptions += "-deprecation"
 
 libraryDependencies ++= Seq(

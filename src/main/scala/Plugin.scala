@@ -1,7 +1,8 @@
 import fr.brouillard.gitbucket.h2.controller.H2BackupController
 import io.github.gitbucket.solidbase.model.Version
 import gitbucket.core.controller.Context
-import gitbucket.core.plugin.Link
+import gitbucket.core.model.Profile.profile.blockingApi._
+import gitbucket.core.plugin.{AccountHook, AccountHookV2, Link}
 
 class Plugin extends gitbucket.core.plugin.Plugin {
   override val pluginId: String = "h2-backup"
@@ -22,7 +23,13 @@ class Plugin extends gitbucket.core.plugin.Plugin {
     new Version("1.8.0"),
     new Version("1.9.0"),
     new Version("1.9.1"),
-    new Version("1.10.0"))
+    new Version("1.10.0"),
+    new Version("1.11.0"))
+
+  // The plugin keeps no data by user name, so there is nothing to do when an account is renamed
+  override val accountHooks: Seq[AccountHook] = Seq(new AccountHookV2 {
+    override def renamed(accountId: Long, oldUserName: String, newUserName: String)(implicit session: Session): Unit = ()
+  })
 
   override val systemSettingMenus: Seq[(Context) => Option[Link]] = Seq(
     (ctx: Context) => Some(Link("h2-backup", "H2 Backup", "admin/h2backup"))
